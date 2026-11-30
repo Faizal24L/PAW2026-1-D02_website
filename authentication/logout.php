@@ -6,5 +6,5 @@
     unset($_SESSION['id_role']);
 
     // di arahkan ke login jika telah logout
-    header("location:http://localhost/PAW2026-1-D02_website/authentication/login.php");
+    header("location:../authentication/login.php");
 ?>

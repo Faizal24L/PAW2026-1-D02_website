@@ -60,8 +60,8 @@
             <?php if($_SESSION['id_role'] == 2): ?>
                 <!-- unutk role expert -->
                 <div class="box">
-                    <small class="box_pinkmuda"><?= $top["kategori"] ?></small><br>
-                    <small>oleh: @<?= $top["username"]?></small><br>
+                    <small class="box_pinkmuda"><?= htmlspecialchars($top["kategori"]) ?></small><br>
+                    <small>oleh: @<?= htmlspecialchars($top["username"])?></small><br>
                     <a href="../expert/reply.php?id_topic=<?= $top['id_topic'] ?>"><?= htmlspecialchars($top['topic']) ?></a>
                 </div>
             <?php else:?>
@@ -69,16 +69,16 @@
                 <?php if ($_SESSION['id_user'] == $top['id_user']):?>
                     <!-- jika di topiknya punya user di session -->
                     <div class="box">
-                        <small class="box_pinkmuda"><?= $top["kategori"] ?></small>
+                        <small class="box_pinkmuda"><?= htmlspecialchars($top["kategori"]) ?></small>
                         <small class="box_hijau">Topic Anda</small><br>
-                        <small>oleh: @<?= $_SESSION["username"]?></small><br>
+                        <small>oleh: @<?= htmlspecialchars($_SESSION["username"])?></small><br>
                         <a href="../client/topic_detail.php?id_topic=<?= $top['id_topic'] ?>"><?= htmlspecialchars($top['topic']) ?></a>
                     </div>
                 <?php else:?>
                     <!-- jika di topiknya bukan punya user di session -->
                     <div class="box">
-                        <small class="box_pinkmuda"><?= $top["kategori"] ?></small><br>
-                        <small>oleh: @<?= $top["username"]?></small><br>
+                        <small class="box_pinkmuda"><?= htmlspecialchars($top["kategori"]) ?></small><br>
+                        <small>oleh: @<?= htmlspecialchars($top["username"])?></small><br>
                         <a href="../client/topic_detail.php?id_topic=<?= $top['id_topic'] ?>"><?= htmlspecialchars($top['topic']) ?></a>
                     </div>
                 <?php endif;?>

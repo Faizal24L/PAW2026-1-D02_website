@@ -93,9 +93,9 @@
             <!-- bagian penampilan topik -->
             <div class="box">
                 <span class="box_hijau">TOPIC</span>
-                <small class="box_pinkmuda"><?= $user[0]["kategori"] ?> </small><br>
-                <small><?= $user[0]["username_topic"] ?> </small><br>
-                <h1 class="box"><?= $user[0]["topic"] ?></h1>
+                <small class="box_pinkmuda"><?= htmlspecialchars($user[0]["kategori"]) ?> </small><br>
+                <small><?= htmlspecialchars($user[0]["username_topic"]) ?> </small><br>
+                <h1 class="box"><?= htmlspecialchars($user[0]["topic"]) ?></h1>
             </div>
 
             <!-- form buat membalas topik -->
@@ -103,7 +103,7 @@
                 <form action="reply.php?id_topic=<?= $IDtopic ?>" method="POST">
                     <label>Penjelasan / Jawaban Anda Sebagai Expert</label><br>
                     <textarea name="reply" placeholder="Tulis balasan..."></textarea>
-                    <span class="error"><?=$errors['reply']??""?></span><br>
+                    <span class="error"><?= $errors['reply']??""?></span><br>
                     <button type="submit" name="submit_reply">Kirim</button>
                 </form>
             </div>
@@ -117,7 +117,7 @@
                     <?php if($row['id_user'] == $_SESSION['id_user']): ?>
                         <div class="box">
                             <!-- Isi string kosong dengan 'reply' -->
-                            <span><?= $row['username_reply']?></span>
+                            <span><?= htmlspecialchars($row['username_reply'])?></span>
                             <span>Balasan Anda</span>
                             <form action="reply.php?id_topic=<?= $IDtopic ?>" method="POST">
                                 <input type="hidden" name="id_reply" value="<?= htmlspecialchars($row['id_reply']) ?>">

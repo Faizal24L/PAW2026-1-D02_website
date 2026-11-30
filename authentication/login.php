@@ -36,7 +36,7 @@
                     $_SESSION["id_user"] = $user['id_user'];
                     $_SESSION["id_role"] = $user["id_role"];
                     $_SESSION["username"] = $user["username"];
-                    header("Location: /PAW2026-1-D02_website/expert/dashboard_expert.php");
+                    header("Location: ../expert/dashboard_expert.php");
                     exit();
 
                 // jika id role (1) client maka akan di arahkan ke halaman user/client
@@ -46,7 +46,7 @@
                     $_SESSION["id_user"] = $user['id_user'];
                     $_SESSION["id_role"] = $user["id_role"];
                     $_SESSION["username"] = $user["username"];
-                    header("Location: /PAW2026-1-D02_website/client/dashboard_client.php");
+                    header("Location: ../client/dashboard_client.php");
                     exit();
                 }
             } else {
