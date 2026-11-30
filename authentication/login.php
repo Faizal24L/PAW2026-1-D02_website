@@ -50,7 +50,7 @@
                     exit();
                 }
             } else {
-                $error = "Password atau Username salah";
+                $error = "Password atau Username salah dan tidak boleh kosong";
             }
         }
     }
