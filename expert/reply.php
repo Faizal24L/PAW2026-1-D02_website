@@ -27,6 +27,7 @@
             $query->execute();
 
             header("Location: dashboard_expert.php");
+            exit();
         }
     }
 
@@ -35,18 +36,22 @@
         $new_reply = $_POST["new_reply"];
         $id_reply = $_POST["id_reply"];
 
-        $update_sql = "UPDATE replys SET reply = :new_reply 
-                WHERE id_topic = :id_topic 
-                AND id_user = :id_user
-                AND id_reply = :id_reply";
-        $update = $dbc -> prepare($update_sql);
-        $update -> bindValue(":new_reply", $new_reply);
-        $update -> bindValue(":id_topic", $IDtopic);
-        $update -> bindValue(":id_reply", $id_reply);
-        $update -> bindValue(":id_user", $id_user);
-        $update -> execute();
+        valEditReply($errors, $new_reply);
+        if (empty($errors)){
+            $update_sql = "UPDATE replys SET reply = :new_reply 
+                    WHERE id_topic = :id_topic 
+                    AND id_user = :id_user
+                    AND id_reply = :id_reply";
+            $update = $dbc -> prepare($update_sql);
+            $update -> bindValue(":new_reply", $new_reply);
+            $update -> bindValue(":id_topic", $IDtopic);
+            $update -> bindValue(":id_reply", $id_reply);
+            $update -> bindValue(":id_user", $id_user);
+            $update -> execute();
 
-        header("Location: dashboard_expert.php");
+            header("Location: dashboard_expert.php");
+            exit();
+        }
     }
 
 
@@ -122,6 +127,7 @@
                             <form action="reply.php?id_topic=<?= $IDtopic ?>" method="POST">
                                 <input type="hidden" name="id_reply" value="<?= htmlspecialchars($row['id_reply']) ?>">
                                 <textarea name="new_reply"><?= htmlspecialchars($row["reply"]) ?></textarea>
+                                <span class="error"><?= $errors['reply_edit']??""?></span><br>
                                 <button type="submit" name="edit_reply">Edit</button>
                             </form>
                         </div>

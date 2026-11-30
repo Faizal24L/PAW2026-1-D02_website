@@ -19,6 +19,12 @@
             $errors["reply"] = "Balsan tidak Boleh kosong";
         }
     }
+    // validasi edit reply tidak boleh kosong
+    function valEditReply(&$errors, $field){
+        if (cekKosong($field)){
+            $errors["reply_edit"] = "Balsan tidak Boleh kosong";
+        }
+    }
     
     // validasi masukan format alfabet untuk username
     function valUsername(&$errors, $field){

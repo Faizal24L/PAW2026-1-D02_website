@@ -2,21 +2,29 @@
     session_start();
     require "../connection/permission_client.php";
     require "../connection/database.php";
+    require "../authentication/validasi.php";
 
     $IDtopic = $_GET['id_topic'];
+    $errors = [];
+
 
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["edit_topic"])){
+        
         $new_topic = $_POST["new_topic"];
         $id_topic = $IDtopic;
         $id_user = $_SESSION["id_user"];
 
-        $update_sql = "UPDATE topics SET topic = :new_topic WHERE id_topic = :id_topic AND id_user = :id_user";
-        $update = $dbc -> prepare($update_sql);
-        $update -> bindValue(":new_topic", $new_topic);
-        $update -> bindValue(":id_topic", $id_topic);
-        $update -> bindValue(":id_user", $id_user);
-        $update -> execute();
-        header("location:./dashboard_client.php");
+        valCreateTopic($errors, $new_topic);
+
+        if(empty($errors)){
+            $update_sql = "UPDATE topics SET topic = :new_topic WHERE id_topic = :id_topic AND id_user = :id_user";
+            $update = $dbc -> prepare($update_sql);
+            $update -> bindValue(":new_topic", $new_topic);
+            $update -> bindValue(":id_topic", $id_topic);
+            $update -> bindValue(":id_user", $id_user);
+            $update -> execute();
+            header("location:./dashboard_client.php");
+        }
     }
 
 
@@ -73,6 +81,7 @@
                         <small class="box_pinkmuda"><?= htmlspecialchars($user[0]["kategori"]) ?> </small><br>
                         <small >@<?= htmlspecialchars($user[0]["username_topic"]) ?> </small><br>
                         <textarea name="new_topic"><?= htmlspecialchars($user[0]["topic"]) ?></textarea>
+                        <span class="error"><?=$errors['topic']??""?></span><br>
                         <button type="submit" name="edit_topic">edit</button>
                     </form>
                 <?php else: ?>
