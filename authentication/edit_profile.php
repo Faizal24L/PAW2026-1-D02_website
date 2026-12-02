@@ -32,7 +32,7 @@
         $new_tanggal_lahir = $_POST["new_tanggal_lahir"];
         $new_password = $_POST["new_password"];
 
-        // validasi yang di inputkan oleh
+        // validasi yang di inputkan oleh user
         valUsername($errors, $new_username);
         valPassword($errors, $new_password);
         valTelepon($errors, $new_telepon);
@@ -70,7 +70,7 @@
     <div class="content">
         <div class="box_tengah">
             <!-- navigasi ke halaman tertentu -->
-            <a href="./profile.php"><< Kembali ke Profile</a>
+            <a href="./profile.php">Kembali ke Profile</a>
             <div class="box_form_atas">
                 <h1 class="putih">KELOLA PROFILE</h1>
                 <small>Perbarui informasi pribadi dan keamanan akun Anda</small>

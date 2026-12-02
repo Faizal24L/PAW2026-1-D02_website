@@ -1,4 +1,3 @@
-
 <?php
     // validasi untuk agar inputan tidak kosong
     function cekKosong($field){

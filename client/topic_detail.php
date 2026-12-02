@@ -90,7 +90,7 @@
                         <span class="box_hijau">TOPIC</span>
                         <small class="box_pinkmuda"><?= htmlspecialchars($user[0]["kategori"]) ?> </small><br>
                         <small>@<?= htmlspecialchars($user[0]["username_topic"]) ?> </small><br>
-                        <h2><?= htmlspecialchars($user[0]["topic"]) ?></h2>
+                        <p><?= htmlspecialchars($user[0]["topic"]) ?></p>
                     </div>
                 <?php endif; ?>
 

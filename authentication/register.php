@@ -66,20 +66,20 @@
                 <!-- form daftar -->
                 <form method="POST" action="register.php">
                     <label>USERNAME</label>
-                    <input type="text" name="username" placeholder="contoh: Prabowo" value="<?= isset($errors['username']) && isset($_POST['username'])? $_POST['username']:""?>">
-                    <span class="error"><?=$errors['username']??""?></span>
+                    <input type="text" name="username" placeholder="contoh: Prabowo" value="<?= isset($errors['username']) && isset($_POST['username']) ? htmlspecialchars($_POST['username'], ENT_QUOTES, 'UTF-8') : "" ?>">
+                    <span class="error"><?= htmlspecialchars($errors['username'] ?? "", ENT_QUOTES, 'UTF-8') ?></span>
 
                     <label>PASSWORD</label>
-                    <input type="password" name="password" placeholder="Minimal 8 Karakter" value="<?= isset($errors['password']) && isset($_POST['password'])? $_POST['password']:""?>">
-                    <span class="error"><?=$errors['password']??""?></span>
+                    <input type="password" name="password" placeholder="Minimal 8 Karakter" value="<?= isset($errors['password']) && isset($_POST['password']) ? htmlspecialchars($_POST['password'], ENT_QUOTES, 'UTF-8') : "" ?>">
+                    <span class="error"><?= htmlspecialchars($errors['password'] ?? "", ENT_QUOTES, 'UTF-8') ?></span>
 
                     <label>NO. TELEPON</label>
-                    <input type="text" name="telepon" placeholder="08xxxxxxxxxx" value="<?= isset($errors['telepon']) && isset($_POST['telepon'])? $_POST['telepon']:""?>">
-                    <span class="error"><?=$errors['telepon']??""?></span>
+                    <input type="text" name="telepon" placeholder="08xxxxxxxxxx" value="<?= isset($errors['telepon']) && isset($_POST['telepon']) ? htmlspecialchars($_POST['telepon'], ENT_QUOTES, 'UTF-8') : "" ?>">
+                    <span class="error"><?= htmlspecialchars($errors['telepon'] ?? "", ENT_QUOTES, 'UTF-8') ?></span>
 
                     <label>TANGGAL LAHIR</label>
-                    <input type="date" name="tanggal_lahir" value="<?= isset($errors['tanggal_lahir']) && isset($_POST['tanggal_lahir'])? $_POST['tanggal_lahir']:""?>">
-                    <span class="error"><?=$errors['tanggal_lahir']??""?></span>
+                    <input type="date" name="tanggal_lahir" value="<?= isset($errors['tanggal_lahir']) && isset($_POST['tanggal_lahir']) ? htmlspecialchars($_POST['tanggal_lahir'], ENT_QUOTES, 'UTF-8') : "" ?>">
+                    <span class="error"><?= htmlspecialchars($errors['tanggal_lahir'] ?? "", ENT_QUOTES, 'UTF-8') ?></span>
 
                     
                     <label>PILIH ROLE:</label>
